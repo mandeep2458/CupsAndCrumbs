@@ -1,45 +1,50 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, {
+  ComponentType,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import Icon from 'react-native-vector-icons/FontAwesome5'
+import {
+ 
+  StatusBar,
+  
+} from 'react-native';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import {
   SafeAreaProvider,
+  SafeAreaView,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import  MenuItemCard  from './src/components/MenuItemCard';
+import { FilterCategory, MenuItem } from './src/types/MenuItem';
+import { PressScale } from './src/components/PressScale';
+import { COLORS } from './src/themes/colors';
+import { CafeLanding } from './src/screens/CafeLanding';
+import SplashScreen from './src/screens/Splash';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+const RNStatusBar = StatusBar as ComponentType<any>;
+export default function App() {
+    const [showSplash, setShowSplash] = useState<boolean>(true);
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+       <RNStatusBar barStyle="dark-content" backgroundColor='#F8F1E7' />
+        <SafeAreaView  style={{ flex: 1, backgroundColor: '#F8F1E7'}}>
+          {
+           showSplash?(
+                <SplashScreen
+                  onFinish={() => setShowSplash(false)}/>):(<CafeLanding />)
+          }
+
+           
+          
+        </SafeAreaView>
+     
     </SafeAreaProvider>
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
